@@ -69,6 +69,15 @@ const apiLimiter = rateLimit({
 });
 app.use('/api', apiLimiter);
 
+app.get('/', (req, res) => {
+  res.json({
+    success: true,
+    service: 'WebIntentOS API',
+    health: '/api/health',
+    timestamp: new Date().toISOString(),
+  });
+});
+
 app.get('/api/health', (req, res) => {
   res.json({ success: true, service: 'WebIntentOS API', timestamp: new Date().toISOString() });
 });

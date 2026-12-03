@@ -60,7 +60,6 @@ webIntentOS/
       pages/                # 12 application pages
       services/             # Axios API client & Socket.IO client
       utils/                # INR & date formatters
-    .env.example            # Optional split-deployment frontend env vars
     vercel.json             # Vercel SPA rewrite rules
     package.json
   server/
@@ -225,7 +224,7 @@ npm run build
 - **Root Directory**: `client`
 - **Build Command**: `npm run build`
 - **Output Directory**: `dist`
-- **Required Env Vars**:
+- **Required Env Vars** (set in Vercel/Netlify dashboard or gitignored `client/.env.production`):
   - `VITE_API_URL=https://your-backend-domain.com/api`
   - `VITE_SOCKET_URL=https://your-backend-domain.com`
 - SPA routing rewrites are preconfigured in `client/vercel.json` and `client/public/_redirects`.
